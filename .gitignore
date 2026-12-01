@@ -1,0 +1,13 @@
+build/
+*.apk
+*.idsig
+*.keystore
+*.jks
+web/leads-cache.json
+web/mega-index.json
+web/user-state.json
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db

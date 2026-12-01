@@ -1,0 +1,10 @@
+{
+  "name": "opportunity-radar-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Opportunity Radar Desktop/Web Terminal — 140+ live US tech job boards, 5-YoE comp benchmarks, and Swiss editorial UI",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

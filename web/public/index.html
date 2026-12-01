@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>Opportunity Radar — SWE Comp & Live Market Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="scanBar" class="scan-bar hidden"></div>
+
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-title">Radar</div>
+      <div id="statusText" class="status-text">Connecting…</div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab" data-view="daily">Daily <span id="dailyCount" class="count-pill">15</span></button>
+      <button class="nav-tab active" data-view="feed">Jobs</button>
+      <button class="nav-tab" data-view="saved">Pipeline <span id="savedCount" class="count-pill">0</span></button>
+      <button class="nav-tab" data-view="insights">Insights</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search…  (/)" autocomplete="off" />
+      </div>
+      <button id="refreshBtn" class="btn-icon" title="Refresh live boards">↻</button>
+      <button id="themeBtn" class="btn-icon" title="Toggle Dark / Light Mode">☀</button>
+    </div>
+  </header>
+
+  <section id="filterBar" class="filter-bar">
+    <div class="filter-group">
+      <button class="chip active" data-mode="foryou" title="Auto-matched for your 5 YoE Core SWE profile">For You (5y)</button>
+      <button class="chip" data-mode="justposted" title="Posted in last 24h or detected live">New</button>
+      <button class="chip" data-mode="bounty" title="Live Bugcrowd, HackerOne & Algora cash bounties">Bounties</button>
+      <button class="chip" data-mode="all" title="Browse all jobs">All</button>
+      <button class="chip" data-mode="viewed" title="Jobs you already viewed">Viewed <span id="viewedCount" class="count-pill">0</span></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="filter-group">
+      <button class="toggle" data-toggle="remoteOnly">Remote</button>
+      <select id="sortSelect" class="select">
+        <option value="score">Best Match</option>
+        <option value="tc">Est. TC</option>
+        <option value="base">Base Pay</option>
+        <option value="recent">Newest</option>
+      </select>
+      <button id="moreFiltersBtn" class="btn-ghost" style="padding:5px 10px;font-size:12px">Filters ▾</button>
+    </div>
+  </section>
+  <section id="advFilterBar" class="filter-bar hidden" style="border-top:none;padding-top:4px">
+    <div class="filter-group">
+      <button class="toggle" data-toggle="fresh14">Fresh ≤ 14d</button>
+      <button class="toggle" data-toggle="usOnly">US Only</button>
+      <button class="toggle" data-toggle="fullTime">Full-Time</button>
+      <button class="toggle" data-toggle="equityBonus">Equity / Bonus</button>
+      <button class="toggle" data-toggle="paidOnly">Listed Pay</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="filter-group">
+      <select id="trackSelect" class="select" title="Engineering Track">
+        <option value="core_swe" selected>Track: Core SWE</option>
+        <option value="fullstack">Full-Stack / Product</option>
+        <option value="backend">Backend / Systems</option>
+        <option value="frontend">Frontend / Mobile</option>
+        <option value="ai">Applied AI / ML</option>
+        <option value="all">All Engineering</option>
+      </select>
+      <select id="levelSelect" class="select">
+        <option value="all">All Levels</option>
+        <option value="regular">Regular Engineer</option>
+        <option value="senior">Senior</option>
+        <option value="staff">Staff</option>
+        <option value="principal">Principal</option>
+        <option value="junior">Junior / Entry</option>
+      </select>
+      <select id="minPaySelect" class="select">
+        <option value="0">Any Base</option>
+        <option value="120000">$120k+ Base</option>
+        <option value="150000">$150k+ Base</option>
+        <option value="180000">$180k+ Base</option>
+        <option value="200000">$200k+ Base</option>
+        <option value="250000">$250k+ Base</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Daily 15 Speed-Triage View -->
+  <main id="dailyView" class="daily-layout hidden"></main>
+
+  <!-- Main Split-Pane View (Opportunities + Pipeline) -->
+  <main id="splitView" class="split-layout">
+    <section class="list-pane">
+      <div id="momentumStrip" class="momentum-strip hidden"></div>
+      <div class="ledger-head ledger-2col">
+        <span class="col-role">Company &amp; Role</span>
+        <span class="col-num">Pay</span>
+        <span class="col-score">Match</span>
+      </div>
+      <div id="jobList" class="job-list"></div>
+      <div class="list-footer">
+        <span id="showingCount" class="muted"></span>
+        <button id="loadMoreBtn" class="btn-ghost hidden">Load 100 more</button>
+      </div>
+    </section>
+
+    <aside id="detailPane" class="detail-pane">
+      <div class="empty-detail">
+        <div class="eyebrow">SELECT AN OPPORTUNITY</div>
+        <p class="muted">Use <code>j</code> / <code>k</code> to navigate, <code>s</code> to save, <code>x</code> to hide, <code>o</code> to open, or <code>/</code> to search.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Insights View -->
+  <main id="insightsView" class="insights-layout hidden"></main>
+
+  <!-- Offers Comparator View -->
+  <main id="offersView" class="insights-layout hidden"></main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
